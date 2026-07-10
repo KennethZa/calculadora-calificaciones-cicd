@@ -1,11 +1,13 @@
 {
   "name": "calculadora-calificaciones-cicd",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Calculadora de calificaciones académicas con CI/CD",
   "main": "src/js/app.js",
   "scripts": {
     "test": "jest",
-    "verify": "npm test"
+    "check": "echo 'Validando sintaxis...' && node -e 'try { require(\"./src/js/calificaciones.js\") } catch(e) { process.exit(1) }'",
+    "build": "mkdir -p dist && cp index.html dist/ && mkdir -p dist/src/js && cp src/js/calificaciones.js dist/src/js/",
+    "verify": "npm run check && npm test && npm run build"
   },
   "devDependencies": {
     "jest": "^29.7.0"
